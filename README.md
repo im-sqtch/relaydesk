@@ -1,0 +1,56 @@
+# Relaydesk
+
+Relaydesk is a multi-tenant customer support platform. Each company (tenant) gets its own workspace where agents receive conversations from WhatsApp, email and a website widget, turn them into tickets, assign them, and answer from a single inbox.
+
+The backend is a Laravel API built around queues and events: inbound messages arrive through signed webhooks, are deduplicated and processed by background jobs, and every change is broadcast to the agents' inbox in real time. The frontend is a React SPA.
+
+## Features (in progress, see [ROADMAP.md](ROADMAP.md))
+
+- **Multi-tenancy**: workspaces with isolated data, roles (owner, admin, agent) and invitations
+- **Authentication**: Laravel Sanctum SPA authentication
+- **Tickets**: statuses, priorities, tags, assignment, internal notes, SLA timers
+- **Channels**: WhatsApp Cloud API, inbound email and a web chat widget
+- **Webhooks**: HMAC-signed inbound and outbound webhooks with idempotency keys and retries
+- **Queues**: Redis queues monitored with Laravel Horizon
+- **Billing**: Stripe subscriptions (test mode) with plan limits per workspace
+- **Real time**: inbox updates over WebSockets (Laravel Reverb)
+- **Reports**: first response time, resolution time and volume per agent and channel
+
+## Stack
+
+| Layer | Technology |
+|---|---|
+| API | PHP 8.3, Laravel 13, Sanctum, Horizon, Reverb |
+| Database | PostgreSQL 16 |
+| Cache and queues | Redis 7 |
+| Frontend | React, TypeScript, Vite, TanStack Query, Tailwind CSS |
+| Payments | Stripe (Laravel Cashier) |
+| Infrastructure | Docker Compose |
+
+## Repository layout
+
+```
+api/    Laravel API
+web/    React SPA (coming soon)
+docker-compose.yml
+```
+
+## Running locally
+
+Requirements: Docker, PHP 8.3 and Composer.
+
+```bash
+docker compose up -d            # PostgreSQL, Redis and Mailpit
+cd api
+cp .env.example .env
+composer install
+php artisan key:generate
+php artisan migrate
+php artisan serve
+```
+
+The API runs at http://localhost:8000 and Mailpit at http://localhost:8025.
+
+## License
+
+MIT
