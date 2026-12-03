@@ -51,6 +51,17 @@ php artisan serve
 
 The API runs at http://localhost:8000 and Mailpit at http://localhost:8025.
 
+## API
+
+Authentication uses Laravel Sanctum's cookie-based SPA flow: the React app calls `GET /sanctum/csrf-cookie` once, then sends credentials with the `X-XSRF-TOKEN` header. The API keeps a regular Laravel session, so no tokens are stored in the browser.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Create an account and start a session |
+| POST | `/api/auth/login` | Log in (throttled per email and IP) |
+| POST | `/api/auth/logout` | End the session |
+| GET | `/api/user` | Current authenticated user |
+
 ## License
 
 MIT

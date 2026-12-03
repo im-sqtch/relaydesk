@@ -4,7 +4,7 @@ One step per working day. Each step ships as its own commit.
 
 ## Phase 1: Foundation
 - [x] Laravel 13 API, PostgreSQL and Redis with Docker Compose
-- [ ] Sanctum SPA authentication: register, login, logout, current user
+- [x] Sanctum SPA authentication: register, login, logout, current user
 - [ ] Workspaces (tenants): model, migration, owner on registration
 - [ ] Workspace membership with roles (owner, admin, agent)
 - [ ] Tenant scoping: middleware that resolves the current workspace and a global scope for tenant models
