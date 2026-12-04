@@ -20,6 +20,7 @@ class UserResource extends JsonResource
             'name' => $this->name,
             'email' => $this->email,
             'email_verified_at' => $this->email_verified_at?->toIso8601String(),
+            'current_workspace' => WorkspaceResource::make($this->whenLoaded('currentWorkspace')),
             'created_at' => $this->created_at?->toIso8601String(),
         ];
     }

@@ -57,10 +57,15 @@ Authentication uses Laravel Sanctum's cookie-based SPA flow: the React app calls
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/auth/register` | Create an account and start a session |
+| POST | `/api/auth/register` | Create an account with its first workspace and start a session |
 | POST | `/api/auth/login` | Log in (throttled per email and IP) |
 | POST | `/api/auth/logout` | End the session |
-| GET | `/api/user` | Current authenticated user |
+| GET | `/api/user` | Current authenticated user and their current workspace |
+| GET | `/api/workspaces` | Workspaces owned by the user |
+| POST | `/api/workspaces` | Create a workspace |
+| PUT | `/api/workspaces/{id}/switch` | Set the current workspace |
+
+Workspaces are exposed by a ULID (`id`), never by their internal numeric key.
 
 ## License
 

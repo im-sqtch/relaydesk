@@ -20,7 +20,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return UserResource::make($request->user());
+        return UserResource::make($request->user()->load('currentWorkspace'));
     }
 
     /**
