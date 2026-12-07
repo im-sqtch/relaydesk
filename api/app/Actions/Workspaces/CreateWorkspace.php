@@ -2,6 +2,7 @@
 
 namespace App\Actions\Workspaces;
 
+use App\Enums\WorkspaceRole;
 use App\Models\User;
 use App\Models\Workspace;
 use Illuminate\Support\Facades\DB;
@@ -22,6 +23,8 @@ class CreateWorkspace
             ]);
             $workspace->owner()->associate($owner);
             $workspace->save();
+
+            $workspace->addMember($owner, WorkspaceRole::Owner);
 
             $owner->switchWorkspace($workspace);
 

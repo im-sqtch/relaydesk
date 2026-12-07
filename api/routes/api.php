@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\CurrentUserController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Workspaces\SwitchWorkspaceController;
 use App\Http\Controllers\Workspaces\WorkspaceController;
+use App\Http\Controllers\Workspaces\WorkspaceMemberController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
@@ -28,4 +29,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::apiResource('workspaces', WorkspaceController::class)->only(['index', 'store']);
     Route::put('workspaces/{workspace}/switch', SwitchWorkspaceController::class)->name('workspaces.switch');
+
+    Route::get('workspaces/{workspace}/members', [WorkspaceMemberController::class, 'index'])->name('workspaces.members.index');
+    Route::patch('workspaces/{workspace}/members/{member}', [WorkspaceMemberController::class, 'update'])->name('workspaces.members.update');
+    Route::delete('workspaces/{workspace}/members/{member}', [WorkspaceMemberController::class, 'destroy'])->name('workspaces.members.destroy');
 });

@@ -20,6 +20,7 @@ class WorkspaceResource extends JsonResource
             'name' => $this->name,
             'slug' => $this->slug,
             'timezone' => $this->timezone,
+            'role' => $this->whenPivotLoadedAs('membership', 'workspace_user', fn () => $this->membership->role->value),
             'is_owner' => $request->user() ? $this->isOwnedBy($request->user()) : false,
             'created_at' => $this->created_at?->toIso8601String(),
         ];

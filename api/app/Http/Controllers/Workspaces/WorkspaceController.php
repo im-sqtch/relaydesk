@@ -15,8 +15,8 @@ class WorkspaceController extends Controller
     public function index(Request $request): AnonymousResourceCollection
     {
         $workspaces = $request->user()
-            ->ownedWorkspaces()
-            ->orderBy('name')
+            ->workspaces()
+            ->orderBy('workspaces.name')
             ->get();
 
         return WorkspaceResource::collection($workspaces);

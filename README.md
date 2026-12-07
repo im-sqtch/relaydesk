@@ -61,11 +61,14 @@ Authentication uses Laravel Sanctum's cookie-based SPA flow: the React app calls
 | POST | `/api/auth/login` | Log in (throttled per email and IP) |
 | POST | `/api/auth/logout` | End the session |
 | GET | `/api/user` | Current authenticated user and their current workspace |
-| GET | `/api/workspaces` | Workspaces owned by the user |
+| GET | `/api/workspaces` | Workspaces the user belongs to, with their role |
 | POST | `/api/workspaces` | Create a workspace |
 | PUT | `/api/workspaces/{id}/switch` | Set the current workspace |
+| GET | `/api/workspaces/{id}/members` | Members and their roles |
+| PATCH | `/api/workspaces/{id}/members/{user}` | Change a member's role (owner and admin only) |
+| DELETE | `/api/workspaces/{id}/members/{user}` | Remove a member (owner and admin only) |
 
-Workspaces are exposed by a ULID (`id`), never by their internal numeric key.
+Workspaces are exposed by a ULID (`id`), never by their internal numeric key. Each member has one role per workspace: `owner`, `admin` or `agent`. The owner can't be demoted or removed.
 
 ## License
 
