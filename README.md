@@ -64,11 +64,18 @@ Authentication uses Laravel Sanctum's cookie-based SPA flow: the React app calls
 | GET | `/api/workspaces` | Workspaces the user belongs to, with their role |
 | POST | `/api/workspaces` | Create a workspace |
 | PUT | `/api/workspaces/{id}/switch` | Set the current workspace |
+| GET | `/api/workspace` | The workspace the request runs in, with the user's role |
 | GET | `/api/workspaces/{id}/members` | Members and their roles |
 | PATCH | `/api/workspaces/{id}/members/{user}` | Change a member's role (owner and admin only) |
 | DELETE | `/api/workspaces/{id}/members/{user}` | Remove a member (owner and admin only) |
 
 Workspaces are exposed by a ULID (`id`), never by their internal numeric key. Each member has one role per workspace: `owner`, `admin` or `agent`. The owner can't be demoted or removed.
+
+### Multi-tenancy
+
+Tenant routes run behind the `workspace` middleware. It resolves the workspace from the `X-Workspace` header (a workspace ULID) or, when the header is absent, from the user's current workspace, and checks that the user is a member. A workspace that doesn't exist and one the user can't access both return 404, so ids can't be probed.
+
+Models that live inside a workspace use the `BelongsToWorkspace` trait: a global scope limits every query to the current workspace and new records get its `workspace_id` automatically. Queued jobs and commands can run inside a workspace with `CurrentWorkspace::runAs()`.
 
 ## License
 
