@@ -65,6 +65,10 @@ Authentication uses Laravel Sanctum's cookie-based SPA flow: the React app calls
 | POST | `/api/workspaces` | Create a workspace |
 | PUT | `/api/workspaces/{id}/switch` | Set the current workspace |
 | GET | `/api/workspace` | The workspace the request runs in, with the user's role |
+| GET | `/api/workspace/invitations` | Pending invitations (owner and admin) |
+| POST | `/api/workspace/invitations` | Invite an email as admin or agent; re-inviting replaces the pending one |
+| DELETE | `/api/workspace/invitations/{id}` | Revoke an invitation |
+| POST | `/api/invitations/{id}/accept` | Accept an invitation (signed URL from the email) |
 | GET | `/api/workspaces/{id}/members` | Members and their roles |
 | PATCH | `/api/workspaces/{id}/members/{user}` | Change a member's role (owner and admin only) |
 | DELETE | `/api/workspaces/{id}/members/{user}` | Remove a member (owner and admin only) |
@@ -76,6 +80,10 @@ Workspaces are exposed by a ULID (`id`), never by their internal numeric key. Ea
 Tenant routes run behind the `workspace` middleware. It resolves the workspace from the `X-Workspace` header (a workspace ULID) or, when the header is absent, from the user's current workspace, and checks that the user is a member. A workspace that doesn't exist and one the user can't access both return 404, so ids can't be probed.
 
 Models that live inside a workspace use the `BelongsToWorkspace` trait: a global scope limits every query to the current workspace and new records get its `workspace_id` automatically. Queued jobs and commands can run inside a workspace with `CurrentWorkspace::runAs()`.
+
+### Invitations
+
+Owners and admins invite people by email. The email (queued, sent through Mailpit locally) links to the SPA, which calls a temporary signed API URL to accept. The signature expires with the invitation after 7 days, the link only works for the invited address, and accepting locks the row so a link can't be used twice.
 
 ## License
 

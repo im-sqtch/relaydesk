@@ -3,6 +3,8 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\CurrentUserController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Invitations\AcceptInvitationController;
+use App\Http\Controllers\Invitations\InvitationController;
 use App\Http\Controllers\Workspaces\CurrentWorkspaceController;
 use App\Http\Controllers\Workspaces\SwitchWorkspaceController;
 use App\Http\Controllers\Workspaces\WorkspaceController;
@@ -35,8 +37,18 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::patch('workspaces/{workspace}/members/{member}', [WorkspaceMemberController::class, 'update'])->name('workspaces.members.update');
     Route::delete('workspaces/{workspace}/members/{member}', [WorkspaceMemberController::class, 'destroy'])->name('workspaces.members.destroy');
 
+    Route::post('invitations/{invitation}/accept', AcceptInvitationController::class)
+        ->middleware('signed')
+        ->name('invitations.accept');
+
     // Tenant routes: everything inside runs in the resolved workspace.
     Route::middleware('workspace')->group(function () {
         Route::get('workspace', CurrentWorkspaceController::class)->name('workspace.current');
+
+        Route::get('workspace/invitations', [InvitationController::class, 'index'])->name('invitations.index');
+        Route::post('workspace/invitations', [InvitationController::class, 'store'])
+            ->middleware('throttle:20,1')
+            ->name('invitations.store');
+        Route::delete('workspace/invitations/{invitation}', [InvitationController::class, 'destroy'])->name('invitations.destroy');
     });
 });

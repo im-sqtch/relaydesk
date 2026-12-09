@@ -8,7 +8,7 @@ One step per working day. Each step ships as its own commit.
 - [x] Workspaces (tenants): model, migration, owner on registration
 - [x] Workspace membership with roles (owner, admin, agent)
 - [x] Tenant scoping: middleware that resolves the current workspace and a global scope for tenant models
-- [ ] Invitations by email with signed links (Mailpit locally)
+- [x] Invitations by email with signed links (Mailpit locally)
 - [ ] Policies for workspace roles
 
 ## Phase 2: Tickets
