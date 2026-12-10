@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\WorkspaceResource;
 use App\Models\Workspace;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class SwitchWorkspaceController extends Controller
 {
@@ -14,7 +15,7 @@ class SwitchWorkspaceController extends Controller
      */
     public function __invoke(Request $request, Workspace $workspace): WorkspaceResource
     {
-        abort_unless($workspace->hasMember($request->user()), 404);
+        Gate::authorize('view', $workspace);
 
         $request->user()->switchWorkspace($workspace);
 

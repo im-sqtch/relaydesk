@@ -63,6 +63,8 @@ Authentication uses Laravel Sanctum's cookie-based SPA flow: the React app calls
 | GET | `/api/user` | Current authenticated user and their current workspace |
 | GET | `/api/workspaces` | Workspaces the user belongs to, with their role |
 | POST | `/api/workspaces` | Create a workspace |
+| PATCH | `/api/workspaces/{id}` | Rename or change the timezone (owner and admin) |
+| DELETE | `/api/workspaces/{id}` | Soft delete the workspace (owner only) |
 | PUT | `/api/workspaces/{id}/switch` | Set the current workspace |
 | GET | `/api/workspace` | The workspace the request runs in, with the user's role |
 | GET | `/api/workspace/invitations` | Pending invitations (owner and admin) |
@@ -80,6 +82,21 @@ Workspaces are exposed by a ULID (`id`), never by their internal numeric key. Ea
 Tenant routes run behind the `workspace` middleware. It resolves the workspace from the `X-Workspace` header (a workspace ULID) or, when the header is absent, from the user's current workspace, and checks that the user is a member. A workspace that doesn't exist and one the user can't access both return 404, so ids can't be probed.
 
 Models that live inside a workspace use the `BelongsToWorkspace` trait: a global scope limits every query to the current workspace and new records get its `workspace_id` automatically. Queued jobs and commands can run inside a workspace with `CurrentWorkspace::runAs()`.
+
+### Roles and permissions
+
+Authorization lives in Laravel policies (`WorkspacePolicy`, `WorkspaceInvitationPolicy`), not in controllers.
+
+| Action | Owner | Admin | Agent |
+|---|---|---|---|
+| View workspace and members | ✓ | ✓ | ✓ |
+| Change settings | ✓ | ✓ | |
+| Delete workspace | ✓ | | |
+| Invite or manage agents | ✓ | ✓ | |
+| Invite, promote or manage admins | ✓ | | |
+| Leave the workspace | | ✓ | ✓ |
+
+Nobody can change their own role, and the owner can't be demoted or removed. People outside the workspace get a 404, never a 403.
 
 ### Invitations
 

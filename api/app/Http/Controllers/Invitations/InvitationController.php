@@ -9,9 +9,9 @@ use App\Http\Resources\InvitationResource;
 use App\Models\WorkspaceInvitation;
 use App\Support\Tenancy\CurrentWorkspace;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Gate;
 
 /**
  * Invitations of the current workspace. Route model binding is tenant-scoped,
@@ -23,7 +23,7 @@ class InvitationController extends Controller
 
     public function index(): AnonymousResourceCollection
     {
-        $this->ensureCanManage();
+        Gate::authorize('manageMembers', $this->currentWorkspace->getOrFail());
 
         $invitations = WorkspaceInvitation::query()
             ->pending()
@@ -36,7 +36,7 @@ class InvitationController extends Controller
 
     public function store(StoreInvitationRequest $request, InviteMember $inviteMember): JsonResponse
     {
-        $this->ensureCanManage();
+        Gate::authorize('invite', [$this->currentWorkspace->getOrFail(), $request->role()]);
 
         $invitation = $inviteMember->handle(
             $this->currentWorkspace->getOrFail(),
@@ -52,19 +52,10 @@ class InvitationController extends Controller
 
     public function destroy(WorkspaceInvitation $invitation): Response
     {
-        $this->ensureCanManage();
+        Gate::authorize('delete', $invitation);
 
         $invitation->delete();
 
         return response()->noContent();
-    }
-
-    private function ensureCanManage(): void
-    {
-        abort_unless(
-            $this->currentWorkspace->role()?->canManageMembers(),
-            403,
-            'Only owners and admins can manage invitations.',
-        );
     }
 }

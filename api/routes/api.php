@@ -30,7 +30,7 @@ Route::prefix('auth')->group(function () {
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('user', CurrentUserController::class)->name('user.current');
 
-    Route::apiResource('workspaces', WorkspaceController::class)->only(['index', 'store']);
+    Route::apiResource('workspaces', WorkspaceController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::put('workspaces/{workspace}/switch', SwitchWorkspaceController::class)->name('workspaces.switch');
 
     Route::get('workspaces/{workspace}/members', [WorkspaceMemberController::class, 'index'])->name('workspaces.members.index');
