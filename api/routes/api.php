@@ -7,6 +7,7 @@ use App\Http\Controllers\Contacts\ContactController;
 use App\Http\Controllers\Invitations\AcceptInvitationController;
 use App\Http\Controllers\Invitations\InvitationController;
 use App\Http\Controllers\Tickets\TicketController;
+use App\Http\Controllers\Tickets\TicketMessageController;
 use App\Http\Controllers\Workspaces\CurrentWorkspaceController;
 use App\Http\Controllers\Workspaces\SwitchWorkspaceController;
 use App\Http\Controllers\Workspaces\WorkspaceController;
@@ -55,5 +56,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::apiResource('contacts', ContactController::class);
         Route::apiResource('tickets', TicketController::class)->except('destroy');
+        Route::get('tickets/{ticket}/messages', [TicketMessageController::class, 'index'])->name('tickets.messages.index');
+        Route::post('tickets/{ticket}/messages', [TicketMessageController::class, 'store'])->name('tickets.messages.store');
     });
 });

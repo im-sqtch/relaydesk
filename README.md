@@ -80,6 +80,10 @@ Authentication uses Laravel Sanctum's cookie-based SPA flow: the React app calls
 | POST | `/api/tickets` | Open a ticket for a contact, optionally assigned to a member |
 | GET | `/api/tickets/{id}` | Show a ticket |
 | PATCH | `/api/tickets/{id}` | Change subject, status, priority or assignee |
+| GET | `/api/tickets/{id}/messages` | Ticket conversation: customer messages, replies and internal notes |
+| POST | `/api/tickets/{id}/messages` | Reply to the customer (`type=reply`) or add an internal note (`type=note`) |
+
+A reply from the team sets `first_response_at` and moves an open ticket to `pending`; a customer message reopens it. Internal notes never change the ticket and are never sent to the customer.
 
 Tickets get a sequential number per workspace (#1, #2...), assigned under a row lock on the workspace so two tickets never share a number.
 | GET | `/api/workspaces/{id}/members` | Members and their roles |
