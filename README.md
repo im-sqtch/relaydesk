@@ -76,6 +76,12 @@ Authentication uses Laravel Sanctum's cookie-based SPA flow: the React app calls
 | GET | `/api/contacts/{id}` | Show a contact |
 | PATCH | `/api/contacts/{id}` | Update a contact |
 | DELETE | `/api/contacts/{id}` | Delete a contact (owner and admin) |
+| GET | `/api/tickets` | Tickets of the current workspace, newest first |
+| POST | `/api/tickets` | Open a ticket for a contact, optionally assigned to a member |
+| GET | `/api/tickets/{id}` | Show a ticket |
+| PATCH | `/api/tickets/{id}` | Change subject, status, priority or assignee |
+
+Tickets get a sequential number per workspace (#1, #2...), assigned under a row lock on the workspace so two tickets never share a number.
 | GET | `/api/workspaces/{id}/members` | Members and their roles |
 | PATCH | `/api/workspaces/{id}/members/{user}` | Change a member's role (owner and admin only) |
 | DELETE | `/api/workspaces/{id}/members/{user}` | Remove a member (owner and admin only) |

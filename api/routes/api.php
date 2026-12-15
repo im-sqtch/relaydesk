@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Contacts\ContactController;
 use App\Http\Controllers\Invitations\AcceptInvitationController;
 use App\Http\Controllers\Invitations\InvitationController;
+use App\Http\Controllers\Tickets\TicketController;
 use App\Http\Controllers\Workspaces\CurrentWorkspaceController;
 use App\Http\Controllers\Workspaces\SwitchWorkspaceController;
 use App\Http\Controllers\Workspaces\WorkspaceController;
@@ -53,5 +54,6 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('workspace/invitations/{invitation}', [InvitationController::class, 'destroy'])->name('invitations.destroy');
 
         Route::apiResource('contacts', ContactController::class);
+        Route::apiResource('tickets', TicketController::class)->except('destroy');
     });
 });

@@ -13,7 +13,7 @@ One step per working day. Each step ships as its own commit.
 
 ## Phase 2: Tickets
 - [x] Contacts (customers) per workspace
-- [ ] Tickets: status, priority, subject, contact, assignee
+- [x] Tickets: status, priority, subject, contact, assignee
 - [ ] Ticket messages (public replies) and internal notes
 - [ ] Tags and ticket filtering with query parameters
 - [ ] API resources and pagination for tickets and messages
