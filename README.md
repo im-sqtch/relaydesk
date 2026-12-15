@@ -71,6 +71,11 @@ Authentication uses Laravel Sanctum's cookie-based SPA flow: the React app calls
 | POST | `/api/workspace/invitations` | Invite an email as admin or agent; re-inviting replaces the pending one |
 | DELETE | `/api/workspace/invitations/{id}` | Revoke an invitation |
 | POST | `/api/invitations/{id}/accept` | Accept an invitation (signed URL from the email) |
+| GET | `/api/contacts?q=&per_page=` | Contacts of the current workspace, searchable and paginated |
+| POST | `/api/contacts` | Create a contact |
+| GET | `/api/contacts/{id}` | Show a contact |
+| PATCH | `/api/contacts/{id}` | Update a contact |
+| DELETE | `/api/contacts/{id}` | Delete a contact (owner and admin) |
 | GET | `/api/workspaces/{id}/members` | Members and their roles |
 | PATCH | `/api/workspaces/{id}/members/{user}` | Change a member's role (owner and admin only) |
 | DELETE | `/api/workspaces/{id}/members/{user}` | Remove a member (owner and admin only) |

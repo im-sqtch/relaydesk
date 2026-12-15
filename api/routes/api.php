@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\CurrentUserController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Contacts\ContactController;
 use App\Http\Controllers\Invitations\AcceptInvitationController;
 use App\Http\Controllers\Invitations\InvitationController;
 use App\Http\Controllers\Workspaces\CurrentWorkspaceController;
@@ -50,5 +51,7 @@ Route::middleware('auth:sanctum')->group(function () {
             ->middleware('throttle:20,1')
             ->name('invitations.store');
         Route::delete('workspace/invitations/{invitation}', [InvitationController::class, 'destroy'])->name('invitations.destroy');
+
+        Route::apiResource('contacts', ContactController::class);
     });
 });

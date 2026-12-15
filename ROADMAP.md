@@ -12,7 +12,7 @@ One step per working day. Each step ships as its own commit.
 - [x] Policies for workspace roles
 
 ## Phase 2: Tickets
-- [ ] Contacts (customers) per workspace
+- [x] Contacts (customers) per workspace
 - [ ] Tickets: status, priority, subject, contact, assignee
 - [ ] Ticket messages (public replies) and internal notes
 - [ ] Tags and ticket filtering with query parameters
